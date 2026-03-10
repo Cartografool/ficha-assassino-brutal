@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ficha de Assassino</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1 class="titulo">Ficha de Assassino</h1>
+
+    <div class="container">
+      <!-- PERSONAGEM -->
+
+      <div class="card personagem">
+        <div class="dados">
+          <label>Nome</label>
+          <input type="text" placeholder="Nome do Assassino" />
+
+          <label>Ameaças</label>
+
+          <input type="text" placeholder="Ameaça 1" />
+          <input type="text" placeholder="Ameaça 2" />
+        </div>
+      </div>
+
+      <!-- SUSTOS -->
+
+      <div class="card">
+        <h3>Sustos</h3>
+
+        <div class="checkbox-grid" id="sustos"></div>
+      </div>
+
+      <!-- ARMADILHAS -->
+
+      <div class="card">
+        <h3>Armadilhas</h3>
+
+        <div class="checkbox-grid" id="armadilhas"></div>
+      </div>
+
+      <!-- BRUTALIDADE -->
+
+      <div class="card contador-card">
+        <h3>Nível de Brutalidade</h3>
+
+        <div class="contador-estiloso">
+          <button onclick="mudarValor('brutalidade', -1)">-</button>
+          <span id="brutalidade">0</span>
+          <button onclick="mudarValor('brutalidade', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="card contador-card">
+        <h3>Pontos de Horror</h3>
+
+        <div class="contador-estiloso">
+          <button onclick="mudarValor('horror', -1)">-</button>
+          <span id="horror">0</span>
+          <button onclick="mudarValor('horror', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="card contador-card">
+        <h3>Etapas de Fuga</h3>
+
+        <div class="contador-estiloso">
+          <button onclick="mudarValor('fuga', -1)">-</button>
+          <span id="fuga">0</span>
+          <button onclick="mudarValor('fuga', 1)">+</button>
+        </div>
+      </div>
+
+      <!-- PILHA DE DADOS -->
+
+      <div class="card pilha">
+        <h3>Pilha de Dados</h3>
+
+        <div class="dados-container" id="dados"></div>
+
+        <div class="botoes-dados">
+          <button onclick="adicionarDado()">Adicionar Dado</button>
+
+          <button onclick="descartarDados()">Descarte</button>
+        </div>
+      </div>
+
+      <!-- ROLAGENS -->
+
+      <div class="card rolagens">
+        <h3>Rolagens</h3>
+
+        <p>Selecione os dados que deseja rolar</p>
+
+        <button onclick="rolarSelecionados()">ROLAR</button>
+
+        <div class="resultado-dados" id="resultado"></div>
+      </div>
+    </div>
+    <!-- AÇÕES ÚNICAS -->
+
+    <div class="card habilidades">
+      <h3>Ações Únicas</h3>
+
+      <div class="acao">
+        <label>Ação 1</label>
+        <input type="text" placeholder="Nome da ação" />
+
+        <label>Descrição</label>
+        <textarea placeholder="O que essa ação faz"></textarea>
+      </div>
+
+      <div class="acao">
+        <label>Ação 2</label>
+        <input type="text" placeholder="Nome da ação" />
+
+        <label>Descrição</label>
+        <textarea placeholder="O que essa ação faz"></textarea>
+      </div>
+    </div>
+
+    <!-- AÇÃO PASSIVA -->
+
+    <div class="card habilidades">
+      <h3>Ação Passiva</h3>
+
+      <label>Nome</label>
+      <input type="text" placeholder="Nome da ação passiva" />
+
+      <label>Descrição</label>
+      <textarea placeholder="Descrição da habilidade"></textarea>
+    </div>
+
+    <!-- PODER ESPECIAL -->
+
+    <div class="card habilidades">
+      <h3>Poder Especial</h3>
+
+      <label>Nome</label>
+      <input type="text" placeholder="Nome do poder" />
+
+      <label>Descrição</label>
+      <textarea placeholder="Descrição do poder"></textarea>
+    </div>
+    <script src="script.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js");
+      }
+    </script>
+  </body>
+</html>
